@@ -1,0 +1,58 @@
+[package]
+name = "chat-alpha"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime - 비동기 프로그래밍 핵심
+tokio = { version = "1.0", features = ["full"] }
+
+# Web framework - HTTP 서버 및 라우팅  
+axum = { version = "0.7", features = ["ws"] }
+
+# Database ORM - 컴파일 타임 SQL 검증
+sqlx = { version = "0.7", features = [
+    "runtime-tokio-rustls",
+    "postgres", 
+    "uuid",
+    "chrono",
+    "json",
+    "migrate"
+] }
+
+# Serialization - JSON 직렬화/역직렬화
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# UUID generation - 고유 식별자
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Date/Time handling - 시간 처리
+chrono = { version = "0.4", features = ["serde"] }
+
+# Password hashing - 보안
+bcrypt = "0.15"
+
+# JWT tokens - 인증
+jsonwebtoken = "9.0"
+
+# WebSocket support - 실시간 통신
+tokio-tungstenite = "0.21"
+
+# Logging - 로깅
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling - 에러 처리
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Environment variables - 환경 설정
+dotenv = "0.15"
+
+# HTTP middleware
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs", "cors"] }
+
+# Async utilities
+futures = "0.3"
